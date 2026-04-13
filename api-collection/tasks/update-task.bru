@@ -1,0 +1,22 @@
+meta {
+  name: Update Task
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/tasks/c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "status": "in_progress",
+    "priority": "medium"
+  }
+}
