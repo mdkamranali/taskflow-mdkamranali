@@ -39,6 +39,7 @@ func Connect(dbURL string) (*sql.DB, error) {
 	return db, nil
 }
 
+// RunMigrations applies pending database migrations from the specified path
 func RunMigrations(db *sql.DB, migrationsPath string) error {
 	driver, err := postgres.WithInstance(db, &postgres.Config{})
 	if err != nil {

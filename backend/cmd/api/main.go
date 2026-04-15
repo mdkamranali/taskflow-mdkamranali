@@ -18,6 +18,7 @@ import (
 	"github.com/taskflow/backend/internal/repository"
 )
 
+// Application entry point - initializes database, runs migrations, and starts HTTP server
 func main() {
 	cfg := config.Load()
 

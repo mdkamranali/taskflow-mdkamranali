@@ -24,6 +24,7 @@ func NewJWTService(secret string) *JWTService {
 	return &JWTService{secret: []byte(secret)}
 }
 
+// Generate creates a new JWT token with 24-hour expiry containing user claims
 func (s *JWTService) Generate(userID uuid.UUID, email string) (string, error) {
 	claims := Claims{
 		UserID: userID,

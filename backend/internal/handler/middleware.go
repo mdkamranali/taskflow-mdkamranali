@@ -14,6 +14,7 @@ type contextKey string
 const UserIDKey contextKey = "user_id"
 const UserEmailKey contextKey = "user_email"
 
+// AuthMiddleware validates JWT token and injects user context for protected routes
 func AuthMiddleware(jwt *auth.JWTService) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
